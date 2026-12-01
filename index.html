@@ -1990,7 +1990,7 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
         <div class="faq-grid">
           <details><summary>Brauche ich einen Termin?</summary><p>Ja. PhoneLab arbeitet ohne klassisches Ladengeschäft. Vereinbare vor der Abgabe bitte kurz per WhatsApp oder Telefon einen Termin in Leipzig-Lindenau.</p></details>
           <details><summary>Wie lange dauert eine Reparatur?</summary><p>In der Regel 3–7 Werktage nach Geräteeingang. Ersatzteile werden passend zu deinem Auftrag bestellt; den konkreten Zeitrahmen bestätigen wir dir persönlich.</p></details>
-          <details><summary>Welche Ersatzteile werden verwendet?</summary><p>Beim iPhone stehen je nach Modell Drittanbieterteile, neue Apple-Originalteile und geprüfte Apple-Originalteile aus einem Spendergerät zur Wahl. Beim Samsung-Display zeigen wir je nach Modell neue Samsung Service Packs, aufgearbeitete Originaldisplays und ausgewählte Premium-OLEDs von Drittanbietern. Die konkrete Teilequalität steht direkt in der Reparaturauswahl.</p></details>
+          <details><summary>Welche Ersatzteile werden verwendet?</summary><p>Beim iPhone stehen je nach Modell Drittanbieterteile, neue Apple-Originalteile und geprüfte Apple-Originalteile aus einem Spendergerät zur Wahl. Beim Samsung-Display tauschen wir immer die komplette Einheit mit Rahmen. Je nach Modell stehen neue Samsung Service Packs, aufgearbeitete Originaldisplays und ausgewählte Premium-OLEDs von Drittanbietern zur Wahl. Die konkrete Teilequalität steht direkt in der Reparaturauswahl.</p></details>
           <details><summary>Kann ich mein Smartphone einsenden?</summary><p>Ja. Du kannst dein Gerät per DHL einsenden. Beim Abschluss werden Rückversand und mögliche Versandkosten transparent in der Zusammenfassung angezeigt.</p></details>
           <details><summary>Gibt es Gewährleistung?</summary><p>Für Reparaturen und verbaute Ersatzteile gelten die gesetzlichen Gewährleistungsrechte. Neue Schäden, etwa durch Sturz, Wasser oder unsachgemäße Nutzung, sind davon nicht umfasst.</p></details>
           <details hidden><summary>Kann ich ein refurbished iPhone vor Ort ansehen?</summary><p>Derzeit sind keine Geräte auf Lager.</p></details>
@@ -2677,34 +2677,33 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
       premium: 'Aftermarket Plus (Premium-Drittanbieter-OLED)',
       soft: 'Aftermarket Plus Soft (Premium-Drittanbieter-Soft-OLED)'
     };
-    // Richtpreise inklusive Einbau. Varianten samt Rahmen sind ausdrücklich gekennzeichnet.
     const samsungDisplayOffers = {
-      A346: { original: [129] },
-      A546: { original: [119] },
-      A576: { original: [139] },
-      S901: { original: [189] },
-      S906: { original: [209] },
-      S908: { original: [259] },
-      S911: { original: [189] },
-      S916: { original: [209] },
-      S918: { original: [249] },
-      S711: { original: [149] },
-      S926: { original: [209] },
-      S928: { original: [239] },
-      S936: { original: [189] },
-      S938: { original: [239] },
-      S731: { original: [149] },
-      S947: { original: [249] },
-      A356: { original: [119], refurbished: [139] },
-      A366: { original: [139, true], refurbished: [129], premium: [99, true] },
-      A376: { original: [139, true], refurbished: [129, true], premium: [99, true] },
-      A556: { original: [119], refurbished: [139] },
-      A566: { original: [129], refurbished: [139, true], premium: [109, true] },
-      S721: { original: [159], refurbished: [169, true], premium: [139] },
-      S921: { original: [229], refurbished: [229], soft: [209, true] },
-      S931: { original: [159, true] },
-      S942: { original: [209], refurbished: [229], soft: [199, true] },
-      S948: { original: [269], refurbished: [299], soft: [229, true] }
+      A346: { original: 129, refurbished: 119 },
+      A356: { original: 129, refurbished: 119 },
+      A366: { original: 139, refurbished: 129, premium: 99 },
+      A376: { original: 139, refurbished: 129, premium: 99 },
+      A546: { original: 129, refurbished: 119 },
+      A556: { original: 139, refurbished: 129 },
+      A566: { original: 149, refurbished: 139, premium: 109 },
+      A576: { refurbished: 149 },
+      S901: { original: 199, refurbished: 179 },
+      S906: { original: 219, refurbished: 179 },
+      S908: { original: 259, refurbished: 239 },
+      S911: { original: 199, refurbished: 179 },
+      S916: { original: 209, refurbished: 169 },
+      S918: { original: 269, refurbished: 249 },
+      S711: { original: 149, refurbished: 139 },
+      S921: { original: 229, refurbished: 219, soft: 209 },
+      S926: { original: 219, refurbished: 209, soft: 159 },
+      S928: { original: 259, refurbished: 249, premium: 189 },
+      S721: { original: 179, refurbished: 159, premium: 139 },
+      S931: { original: 159 },
+      S936: { original: 209, refurbished: 189, premium: 159 },
+      S938: { original: 249, refurbished: 249, soft: 169 },
+      S731: { original: 179, refurbished: 149, soft: 139 },
+      S942: { original: 249, refurbished: 229, soft: 199 },
+      S947: { soft: 219 },
+      S948: { original: 349, refurbished: 309, soft: 229 }
     };
 
     const samsungRepairPrices = {
@@ -2725,7 +2724,7 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
 
 
     const samsungRepairLabels = {
-      display: 'Display-Tausch',
+      display: 'Display-Tausch inkl. Rahmen',
       battery: 'Akku-Wechsel',
       back: 'Rückglas oder Rückabdeckung',
       port: 'USB-C-Ladebuchse',
@@ -2991,7 +2990,7 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
       const series = seriesData[selectedSeriesKey];
       const model = series.models[modelKey];
       document.getElementById('repairPartsNote').textContent = series.samsung
-        ? 'Samsung Service Pack ist neu, Refurbished ist ein aufgearbeitetes Originaldisplay. Premium-OLEDs stammen von Drittanbietern. Helligkeit, Bildwiederholrate, sichtbare Fläche und Fingerabdruckfunktion können abweichen. Die Preise gelten für den ausgewählten Einzeldefekt. Teileverfügbarkeit, Farbe und Gerätevariante werden vor dem Einbau geprüft.'
+        ? 'Bei Samsung tauschen wir das Display immer als komplette Einheit mit Rahmen. Das Service Pack ist ein neues Originalteil, Refurbished ein aufgearbeitetes Originaldisplay. Premium-OLEDs stammen von Drittanbietern. Helligkeit, Bildwiederholrate, sichtbare Fläche und Fingerabdruckfunktion können abweichen. Die Preise gelten für den ausgewählten Einzeldefekt. Teileverfügbarkeit, Farbe und Gerätevariante werden vor dem Einbau geprüft.'
         : 'Sofern bei der jeweiligen Reparatur nicht anders angegeben, verwenden wir hochwertige Drittanbieterteile. Verfügbare Teileoptionen stehen direkt bei der Auswahl.';
 
       if (series.samsung) {
@@ -3017,9 +3016,8 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
     function getSamsungRepair(modelKey, repair, quality) {
       if (repair === 'display') {
         const offers = samsungDisplayOffers[modelKey];
-        const [price, withFrame] = offers[quality];
-        const description = samsungQualityNames[quality] +
-          (withFrame ? ' · mit Rahmen' : price ? ' · bei intaktem Rahmen' : '');
+        const price = offers[quality];
+        const description = samsungQualityNames[quality] + ' · inkl. Rahmen';
         return { label: samsungRepairLabels[repair] + ' · ' + description, price };
       }
       const model = seriesData[selectedSeriesKey].models[modelKey];
@@ -3032,14 +3030,14 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
 
     function renderSamsungRepairs(modelKey) {
       const offers = samsungDisplayOffers[modelKey];
-      const prices = Object.values(offers).map(([price]) => price).filter(Boolean);
+      const prices = Object.values(offers);
       const group = document.createElement('div');
       group.className = 'repair-box repair-variant-group';
       group.dataset.repair = 'display';
       group.style.cssText = 'display:block;padding:16px;cursor:default;';
       group.innerHTML = `
         <button type="button" class="repair-group-toggle" aria-expanded="false" style="display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;font:inherit;">
-          <span class="repair-box-info"><strong>Display-Tausch</strong><span>Antippen und Teilequalität auswählen</span></span>
+          <span class="repair-box-info"><strong>Display-Tausch inkl. Rahmen</strong><span>Antippen und Teilequalität auswählen</span></span>
           <span class="repair-box-price">${prices.length > 1 ? 'ab ' : ''}€${Math.min(...prices)}</span>
         </button>
         <div class="repair-quality-options" hidden style="display:none;gap:8px;margin-top:12px;"></div>`;
@@ -3051,7 +3049,7 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
         button.type = 'button';
         button.className = 'quality-option';
         button.style.cssText = 'text-align:left;border:1px solid var(--border);background:#fff;border-radius:10px;padding:11px 12px;cursor:pointer;font:inherit;';
-        button.textContent = label.replace('Display-Tausch · ', '') + ' · €' + price;
+        button.textContent = label.replace(samsungRepairLabels.display + ' · ', '') + ' · €' + price;
         button.onclick = () => chooseRepairQuality('display', quality, group, button);
         options.appendChild(button);
       }
