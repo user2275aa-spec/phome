@@ -1653,7 +1653,7 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
         <div class="section-header">
           <p class="eyebrow">Reparieren statt ersetzen</p>
           <h2>Was braucht dein Smartphone?</h2>
-          <p class="lead">Wähle Geräteserie, Modell und Reparatur. Reparaturen mit Preis kannst du direkt in den Warenkorb legen. Für weitere Kombinationen erhältst du ein individuelles Angebot.</p>
+          <p class="lead">Wähle Geräteserie, Modell und Reparatur. Du siehst den Preis inklusive Einbau und kannst deine Auswahl direkt in den Warenkorb legen.</p>
         </div>
 
         <div class="repair-panel">
@@ -2679,6 +2679,22 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
     };
     // Richtpreise inklusive Einbau. Varianten samt Rahmen sind ausdrücklich gekennzeichnet.
     const samsungDisplayOffers = {
+      A346: { original: [129] },
+      A546: { original: [119] },
+      A576: { original: [139] },
+      S901: { original: [189] },
+      S906: { original: [209] },
+      S908: { original: [259] },
+      S911: { original: [189] },
+      S916: { original: [209] },
+      S918: { original: [249] },
+      S711: { original: [149] },
+      S926: { original: [209] },
+      S928: { original: [239] },
+      S936: { original: [189] },
+      S938: { original: [239] },
+      S731: { original: [149] },
+      S947: { original: [249] },
       A356: { original: [119], refurbished: [139] },
       A366: { original: [139, true], refurbished: [129], premium: [99, true] },
       A376: { original: [139, true], refurbished: [129, true], premium: [99, true] },
@@ -2688,7 +2704,13 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
       S921: { original: [229], refurbished: [229], soft: [209, true] },
       S931: { original: [159, true] },
       S942: { original: [209], refurbished: [229], soft: [199, true] },
-      S948: { original: [], refurbished: [299], soft: [229, true] }
+      S948: { original: [269], refurbished: [299], soft: [229, true] }
+    };
+
+    const samsungRepairPrices = {
+      galaxyA: { battery: 79, back: 69, port: 69, camera: 79, lens: 39, speaker: 59 },
+      galaxyS: { battery: 89, back: 79, port: 79, camera: 99, lens: 49, speaker: 69 },
+      ultra: { battery: 99, back: 99, port: 89, camera: 139, lens: 59, speaker: 79 }
     };
 
     const samsungRepairOffers = {
@@ -2707,7 +2729,7 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
       battery: 'Akku-Wechsel',
       back: 'Rückglas oder Rückabdeckung',
       port: 'USB-C-Ladebuchse',
-      camera: 'Kameramodul',
+      camera: 'Hauptkamera',
       lens: 'Kameraglas',
       speaker: 'Lautsprecher oder Hörmuschel'
     };
@@ -2969,7 +2991,7 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
       const series = seriesData[selectedSeriesKey];
       const model = series.models[modelKey];
       document.getElementById('repairPartsNote').textContent = series.samsung
-        ? 'Samsung Service Pack ist neu, Refurbished ist ein aufgearbeitetes Originaldisplay. Premium-OLEDs stammen von Drittanbietern. Helligkeit, Bildwiederholrate, sichtbare Fläche und Fingerabdruckfunktion können abweichen.'
+        ? 'Samsung Service Pack ist neu, Refurbished ist ein aufgearbeitetes Originaldisplay. Premium-OLEDs stammen von Drittanbietern. Helligkeit, Bildwiederholrate, sichtbare Fläche und Fingerabdruckfunktion können abweichen. Die Preise gelten für den ausgewählten Einzeldefekt. Teileverfügbarkeit, Farbe und Gerätevariante werden vor dem Einbau geprüft.'
         : 'Sofern bei der jeweiligen Reparatur nicht anders angegeben, verwenden wir hochwertige Drittanbieterteile. Verfügbare Teileoptionen stehen direkt bei der Auswahl.';
 
       if (series.samsung) {
@@ -2994,18 +3016,22 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
 
     function getSamsungRepair(modelKey, repair, quality) {
       if (repair === 'display') {
-        const offers = samsungDisplayOffers[modelKey] || { original: [], refurbished: [] };
+        const offers = samsungDisplayOffers[modelKey];
         const [price, withFrame] = offers[quality];
         const description = samsungQualityNames[quality] +
           (withFrame ? ' · mit Rahmen' : price ? ' · bei intaktem Rahmen' : '');
         return { label: samsungRepairLabels[repair] + ' · ' + description, price };
       }
-      const [price, detail] = samsungRepairOffers[modelKey]?.[repair] || [];
+      const model = seriesData[selectedSeriesKey].models[modelKey];
+      const tier = model.name.includes('Ultra') ? 'ultra' :
+        selectedSeriesKey === 'galaxy-a' ? 'galaxyA' : 'galaxyS';
+      const [price, detail] = samsungRepairOffers[modelKey]?.[repair] ??
+        [samsungRepairPrices[tier][repair]];
       return { label: samsungRepairLabels[repair] + (detail ? ' · ' + detail : ''), price };
     }
 
     function renderSamsungRepairs(modelKey) {
-      const offers = samsungDisplayOffers[modelKey] || { original: [], refurbished: [] };
+      const offers = samsungDisplayOffers[modelKey];
       const prices = Object.values(offers).map(([price]) => price).filter(Boolean);
       const group = document.createElement('div');
       group.className = 'repair-box repair-variant-group';
@@ -3014,7 +3040,7 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
       group.innerHTML = `
         <button type="button" class="repair-group-toggle" aria-expanded="false" style="display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;font:inherit;">
           <span class="repair-box-info"><strong>Display-Tausch</strong><span>Antippen und Teilequalität auswählen</span></span>
-          <span class="repair-box-price">${prices.length ? 'ab €' + Math.min(...prices) : 'Preis auf Anfrage'}</span>
+          <span class="repair-box-price">${prices.length > 1 ? 'ab ' : ''}€${Math.min(...prices)}</span>
         </button>
         <div class="repair-quality-options" hidden style="display:none;gap:8px;margin-top:12px;"></div>`;
       group.querySelector('.repair-group-toggle').onclick = () => toggleRepairGroup('display', group);
@@ -3025,7 +3051,7 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
         button.type = 'button';
         button.className = 'quality-option';
         button.style.cssText = 'text-align:left;border:1px solid var(--border);background:#fff;border-radius:10px;padding:11px 12px;cursor:pointer;font:inherit;';
-        button.textContent = label.replace('Display-Tausch · ', '') + (price ? ' · €' + price : ' · Preis auf Anfrage');
+        button.textContent = label.replace('Display-Tausch · ', '') + ' · €' + price;
         button.onclick = () => chooseRepairQuality('display', quality, group, button);
         options.appendChild(button);
       }
@@ -3037,7 +3063,7 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
         button.type = 'button';
         button.className = 'repair-box';
         button.dataset.repair = repair;
-        button.innerHTML = `<span class="repair-box-info"><strong>${label}</strong></span><span class="repair-box-price">${price ? '€' + price : 'Preis auf Anfrage'}</span>`;
+        button.innerHTML = `<span class="repair-box-info"><strong>${label}</strong></span><span class="repair-box-price">€${price}</span>`;
         button.onclick = () => toggleRepair(repair, button);
         repairsGrid.appendChild(button);
       }
@@ -3257,8 +3283,6 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
     function updateSummary() {
       const summaryList  = document.getElementById('summaryList');
       const totalPriceEl = document.getElementById('totalPrice');
-      const bookLabel = document.getElementById('bookRepairLabel');
-      bookLabel.textContent = 'Reparatur in den Warenkorb';
 
       if (!selectedModelKey) {
         summaryList.innerHTML = '<li>Kein Modell gewählt</li>';
@@ -3299,15 +3323,12 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
 
       if (seriesData[selectedSeriesKey].samsung) {
         const choices = samsungChoices();
-        const onRequest = choices.some(choice => !choice.price);
         for (const choice of choices) {
           const row = document.createElement('li');
-          row.textContent = choice.label + (choice.price ? ': €' + choice.price : ': Preis auf Anfrage');
+          row.textContent = choice.label + ': €' + choice.price;
           summaryList.appendChild(row);
         }
-        totalPriceEl.textContent = onRequest ? 'Auf Anfrage' :
-          '€' + choices.reduce((sum, choice) => sum + choice.price, 0).toFixed(2);
-        if (onRequest) bookLabel.textContent = 'Angebot per WhatsApp anfragen';
+        totalPriceEl.textContent = '€' + choices.reduce((sum, choice) => sum + choice.price, 0).toFixed(2);
         document.getElementById('oldPrice').style.display = 'none';
         document.getElementById('discountLabel').style.display = 'none';
         return;
@@ -3573,11 +3594,6 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
       if (series.samsung) {
         const choices = samsungChoices();
         const details = choices.map(choice => choice.label).join(', ');
-        if (choices.some(choice => !choice.price)) {
-          const message = `Hallo PhoneLab, bitte um ein Angebot für mein Samsung ${model.name} (${model.code}): ${details}.`;
-          window.open('https://wa.me/4915156022081?text=' + encodeURIComponent(message), '_blank', 'noopener');
-          return;
-        }
         addToCart({
           type: 'repair',
           label: `Samsung ${model.name} – Reparatur`,
