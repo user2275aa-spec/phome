@@ -1711,41 +1711,172 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
       </div>
     </section>
 
+    <style>
+      #samsung-request { display: grid; gap: 16px; }
+      #samsung-request label { margin: 0; }
+      #samsung-request label[hidden] { display: none; }
+      #samsung-request select {
+        display: block;
+        width: 100%;
+        margin-top: 6px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--card);
+        color: var(--text);
+        font: inherit;
+      }
+    </style>
     <section class="section" id="samsung" aria-labelledby="samsung-heading" style="background:var(--bg-soft);">
       <div class="container">
         <div class="section-header">
           <h2 id="samsung-heading">Samsung Galaxy reparieren in Leipzig</h2>
-          <p class="lead">Display und Rückglas für ausgewählte Galaxy-Modelle. Die Display-Richtpreise gelten bei intaktem Rahmen. Preis und Teileverfügbarkeit bestätigen wir dir vor dem Termin.</p>
+          <p class="lead">Wähle dein Modell und die Reparatur. Wenn ein Richtpreis angezeigt wird, enthält er den Einbau. Preis, Gerätevariante und Teileverfügbarkeit bestätigen wir dir vor dem Termin.</p>
         </div>
-        <div class="steps-grid">
-          <article class="step-card">
-            <h3>Galaxy A55 5G</h3>
-            <p>Displaytausch · Samsung Service Pack</p>
-            <p><strong>Richtpreis 119 € inkl. Einbau</strong></p>
-            <a class="btn btn-secondary" href="https://wa.me/4915156022081?text=Hallo%20PhoneLab%2C%20ich%20m%C3%B6chte%20f%C3%BCr%20mein%20Samsung%20Galaxy%20A55%205G%20folgende%20Reparatur%20anfragen%3A%20Displaytausch%20%C2%B7%20Samsung%20Service%20Pack.%20K%C3%B6nnt%20ihr%20mir%20den%20Preis%20und%20die%20Verf%C3%BCgbarkeit%20best%C3%A4tigen%3F" target="_blank" rel="noopener" data-track="samsung_whatsapp_click">Per WhatsApp anfragen</a>
-          </article>
-          <article class="step-card">
-            <h3>Galaxy A56 5G</h3>
-            <p>Displaytausch · Samsung Service Pack</p>
-            <p><strong>Richtpreis 129 € inkl. Einbau</strong></p>
-            <a class="btn btn-secondary" href="https://wa.me/4915156022081?text=Hallo%20PhoneLab%2C%20ich%20m%C3%B6chte%20f%C3%BCr%20mein%20Samsung%20Galaxy%20A56%205G%20folgende%20Reparatur%20anfragen%3A%20Displaytausch%20%C2%B7%20Samsung%20Service%20Pack.%20K%C3%B6nnt%20ihr%20mir%20den%20Preis%20und%20die%20Verf%C3%BCgbarkeit%20best%C3%A4tigen%3F" target="_blank" rel="noopener" data-track="samsung_whatsapp_click">Per WhatsApp anfragen</a>
-          </article>
-          <article class="step-card">
-            <h3>Galaxy S24 FE</h3>
-            <p>Displaytausch · Samsung Service Pack</p>
-            <p><strong>Richtpreis 159 € inkl. Einbau</strong></p>
-            <a class="btn btn-secondary" href="https://wa.me/4915156022081?text=Hallo%20PhoneLab%2C%20ich%20m%C3%B6chte%20f%C3%BCr%20mein%20Samsung%20Galaxy%20S24%20FE%20folgende%20Reparatur%20anfragen%3A%20Displaytausch%20%C2%B7%20Samsung%20Service%20Pack.%20K%C3%B6nnt%20ihr%20mir%20den%20Preis%20und%20die%20Verf%C3%BCgbarkeit%20best%C3%A4tigen%3F" target="_blank" rel="noopener" data-track="samsung_whatsapp_click">Per WhatsApp anfragen</a>
-          </article>
-          <article class="step-card">
-            <h3>Galaxy A56 5G</h3>
-            <p>Rückglaswechsel · Samsung Service Pack</p>
-            <p><strong>Richtpreis 69 € inkl. Einbau</strong></p>
-            <a class="btn btn-secondary" href="https://wa.me/4915156022081?text=Hallo%20PhoneLab%2C%20ich%20m%C3%B6chte%20f%C3%BCr%20mein%20Samsung%20Galaxy%20A56%205G%20folgende%20Reparatur%20anfragen%3A%20R%C3%BCckglaswechsel%20%C2%B7%20Samsung%20Service%20Pack.%20K%C3%B6nnt%20ihr%20mir%20den%20Preis%20und%20die%20Verf%C3%BCgbarkeit%20best%C3%A4tigen%3F" target="_blank" rel="noopener" data-track="samsung_whatsapp_click">Per WhatsApp anfragen</a>
-          </article>
+
+        <div class="builder">
+          <div id="samsung-request">
+            <label>
+              <strong>Samsung-Modell</strong>
+              <select name="model">
+                <optgroup label="Galaxy A">
+                  <option value="A346">Galaxy A34 5G (SM-A346)</option>
+                  <option value="A356">Galaxy A35 5G (SM-A356)</option>
+                  <option value="A366">Galaxy A36 5G (SM-A366)</option>
+                  <option value="A376">Galaxy A37 5G (SM-A376)</option>
+                  <option value="A546">Galaxy A54 5G (SM-A546)</option>
+                  <option value="A556" selected>Galaxy A55 5G (SM-A556)</option>
+                  <option value="A566">Galaxy A56 5G (SM-A566)</option>
+                  <option value="A576">Galaxy A57 5G (SM-A576)</option>
+                </optgroup>
+                <optgroup label="Galaxy S">
+                  <option value="S901">Galaxy S22 (SM-S901)</option>
+                  <option value="S906">Galaxy S22+ (SM-S906)</option>
+                  <option value="S908">Galaxy S22 Ultra (SM-S908)</option>
+                  <option value="S911">Galaxy S23 (SM-S911)</option>
+                  <option value="S916">Galaxy S23+ (SM-S916)</option>
+                  <option value="S918">Galaxy S23 Ultra (SM-S918)</option>
+                  <option value="S711">Galaxy S23 FE (SM-S711)</option>
+                  <option value="S921">Galaxy S24 (SM-S921)</option>
+                  <option value="S926">Galaxy S24+ (SM-S926)</option>
+                  <option value="S928">Galaxy S24 Ultra (SM-S928)</option>
+                  <option value="S721">Galaxy S24 FE (SM-S721)</option>
+                  <option value="S931">Galaxy S25 (SM-S931)</option>
+                  <option value="S936">Galaxy S25+ (SM-S936)</option>
+                  <option value="S938">Galaxy S25 Ultra (SM-S938)</option>
+                  <option value="S731">Galaxy S25 FE (SM-S731)</option>
+                  <option value="S942">Galaxy S26 (SM-S942)</option>
+                  <option value="S947">Galaxy S26+ (SM-S947)</option>
+                  <option value="S948">Galaxy S26 Ultra (SM-S948)</option>
+                </optgroup>
+                <option value="other">Anderes Galaxy-Modell</option>
+              </select>
+            </label>
+            <label>
+              <strong>Reparatur</strong>
+              <select name="repair">
+                <option value="display">Displaytausch</option>
+                <option value="battery">Akkutausch</option>
+                <option value="back">Rückglas oder Rückabdeckung</option>
+                <option value="port">USB-C-Ladebuchse</option>
+                <option value="camera">Kameramodul</option>
+                <option value="lens">Kameraglas</option>
+                <option value="speaker">Lautsprecher oder Hörmuschel</option>
+                <option value="diagnose">Diagnose</option>
+              </select>
+            </label>
+            <label id="samsung-quality-field">
+              <strong>Displayqualität</strong>
+              <select name="quality">
+                <option value="original">Samsung Service Pack (neues Originaldisplay)</option>
+              </select>
+            </label>
+            <p id="samsung-price" role="status">Richtpreis 119 € inkl. Einbau · bei intaktem Rahmen</p>
+            <div>
+              <a class="btn btn-primary" id="samsung-whatsapp" href="https://wa.me/4915156022081" target="_blank" rel="noopener" data-track="samsung_whatsapp_click">Per WhatsApp anfragen</a>
+            </div>
+          </div>
+          <details style="margin-top:20px;">
+            <summary>Was unterscheidet die Displayvarianten?</summary>
+            <ul>
+              <li><strong>Samsung Service Pack:</strong> neues Originaldisplay von Samsung.</li>
+              <li><strong>Refurbished:</strong> aufgearbeitetes Samsung-Originaldisplay.</li>
+              <li><strong>Aftermarket Plus / Plus Soft:</strong> Premium-OLED eines Drittanbieters für ausgewählte Modelle. Je nach Teil können Helligkeit, Bildwiederholrate, sichtbare Displayfläche oder Fingerabdruckfunktion vom Original abweichen. Wir bestätigen die konkreten Eigenschaften vor dem Auftrag.</li>
+            </ul>
+          </details>
         </div>
-        <p>Anderes Modell, Akkutausch oder Ladebuchse? <a href="https://wa.me/4915156022081?text=Hallo%20PhoneLab%2C%20ich%20m%C3%B6chte%20eine%20Samsung-Reparatur%20anfragen." target="_blank" rel="noopener" data-track="samsung_whatsapp_click">Schick uns den Modellcode und eine kurze Beschreibung des Defekts.</a></p>
       </div>
     </section>
+    <script>
+    {
+      const samsung = document.getElementById('samsung-request');
+      const model = samsung.querySelector('[name="model"]');
+      const repair = samsung.querySelector('[name="repair"]');
+      const quality = samsung.querySelector('[name="quality"]');
+      const qualityField = document.getElementById('samsung-quality-field');
+      const price = document.getElementById('samsung-price');
+      const request = document.getElementById('samsung-whatsapp');
+      const qualityNames = {
+        original: 'Samsung Service Pack (neues Originaldisplay)',
+        refurbished: 'Refurbished (aufgearbeitetes Samsung-Originaldisplay)',
+        premium: 'Aftermarket Plus (Premium-Drittanbieter-OLED)',
+        soft: 'Aftermarket Plus Soft (Premium-Drittanbieter-Soft-OLED)'
+      };
+      // Richtpreise inklusive Einbau. Varianten samt Rahmen sind ausdrücklich gekennzeichnet.
+      const displayOffers = {
+        A356: { original: [119], refurbished: [139] },
+        A366: { original: [139, true], refurbished: [129], premium: [99, true] },
+        A376: { original: [139, true], refurbished: [129, true], premium: [99, true] },
+        A556: { original: [119], refurbished: [139] },
+        A566: { original: [129], refurbished: [139, true], premium: [109, true] },
+        S721: { original: [159], refurbished: [169, true], premium: [139] },
+        S921: { original: [229], refurbished: [229], soft: [209, true] },
+        S931: { original: [159, true] },
+        S942: { original: [209], refurbished: [229], soft: [199, true] },
+        S948: { original: [], refurbished: [299], soft: [229, true] }
+      };
+
+      const repairOffers = {
+        A366: { port: [69, 'Premium-Ladeplatine für die EU-Modellvariante'] },
+        A376: { port: [69, 'Premium-Ladeplatine'] },
+        A566: {
+          back: [69, 'Samsung Service Pack'],
+          lens: [39, 'Kameraglas mit Kleber bei intaktem Kameramodul']
+        },
+        S721: { battery: [79, 'Samsung Service Pack'] }
+      };
+
+      function updateSamsungRequest() {
+        const isDisplay = repair.value === 'display';
+        const offers = displayOffers[model.value] || { original: [], refurbished: [] };
+        const previousQuality = quality.value;
+        qualityField.hidden = !isDisplay;
+        quality.disabled = !isDisplay;
+
+        if (isDisplay) {
+          quality.replaceChildren(...Object.entries(offers).map(([key, [, withFrame]]) =>
+            new Option(qualityNames[key] + (withFrame ? ' · mit Rahmen' : ''), key)
+          ));
+          if (Object.hasOwn(offers, previousQuality)) quality.value = previousQuality;
+        }
+
+        const [amount, detail] = isDisplay ? offers[quality.value] :
+          repairOffers[model.value]?.[repair.value] || [];
+        const repairName = repair.selectedOptions[0].textContent;
+        const variant = isDisplay ? quality.selectedOptions[0].textContent : detail;
+        const priceDetail = isDisplay ? (detail ? '' : 'bei intaktem Rahmen') : detail;
+        price.textContent = amount
+          ? `Richtpreis ${amount} € inkl. Einbau${priceDetail ? ' · ' + priceDetail : ''}`
+          : 'Preis nach Prüfung von Modellcode, Defekt und Teileverfügbarkeit.';
+        const choice = [repairName, variant].filter(Boolean).join(' – ');
+        const message = `Hallo PhoneLab, ich möchte für mein Samsung ${model.selectedOptions[0].textContent} folgende Reparatur anfragen: ${choice}. Bitte bestätigt mir Preis und Teileverfügbarkeit.`;
+        request.href = 'https://wa.me/4915156022081?text=' + encodeURIComponent(message);
+      }
+
+      samsung.addEventListener('change', updateSamsungRequest);
+      updateSamsungRequest();
+    }
+    </script>
 
     <section class="section" id="geraete" style="background:var(--bg-soft);" hidden>
       <div class="container">
@@ -2554,7 +2685,7 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
           "ip15pm":  { name: "15 Pro Max", display: 199, displayPulled: 299, akku: 69, akkuPulled: 79, akkuPulledGrade: "A · 99–100 % SOH", kamera: 129, housing: 209, backglass: 95 },
           "ip15p":  { name: "15 Pro", display: 179, displayPulled: 279, akku: 65, kamera: 109, housing: 195, backglass: 85 },
           "ip15plus":  { name: "15 Plus", display: 139, displayOriginal: 409, akku: 59, akkuOriginal: 89, kamera: 99, housing: 155, backglass: 69 },
-          "ip15":  { name: "15", display: 119, displayPulled: 179, akku: 55, akkuPulled: 65, akkuPulledGrade: "A · 99–100 % SOH", kamera: 89, housing: 145, backglass: 65 }
+          "ip15":  { name: "15", display: 115, displayPulled: 179, akku: 55, akkuPulled: 65, akkuPulledGrade: "A · 99–100 % SOH", kamera: 89, housing: 145, backglass: 65 }
         }
       },
       "16": {
