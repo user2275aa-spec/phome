@@ -1555,6 +1555,37 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
 })();
 
   </script>
+  <style id="reparaturbonus-styles">
+    .bonus-jump { display: none; }
+    .bonus-card {
+      min-width: 0;
+      padding: clamp(24px, 3vw, 40px);
+      border-radius: 24px;
+      background: linear-gradient(140deg, #1c503e, #10382d 78%);
+      box-shadow: 0 22px 55px #183d2922;
+      color: #eef8f1;
+      line-height: 1.55;
+    }
+    .bonus-card h2 { color: #fff; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.08; }
+    .bonus-intro { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; color: #b7f2ce; font-size: 15px; font-weight: 700; }
+    .bonus-rate { display: flex; align-items: center; gap: 18px; margin: 22px 0 18px; padding-block: 18px; border-block: 1px solid #ffffff38; }
+    .bonus-rate b { display: block; }
+    .bonus-rate strong { font-size: clamp(42px, 4vw, 58px); letter-spacing: -.05em; line-height: 1; color: #b7f2ce; }
+    .bonus-card p + p { margin-top: 12px; }
+    .bonus-pause { color: #d3e8da; font-size: 14px; }
+    .bonus-card a { text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+    .bonus-card a:focus-visible { outline-color: #b7f2ce; }
+    .bonus-card .bonus-link { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; margin-top: 20px; padding: 11px 16px; border-radius: 11px; background: #fff; color: var(--primary-dark); font-size: 15px; text-decoration: none; }
+    .bonus-card .bonus-link:hover { background: #d9f6e5; }
+    @media (max-width: 768px) {
+      .bonus-jump { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: -8px 0 10px; color: var(--primary-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    }
+    @media (max-width: 440px), (min-width: 769px) and (max-width: 940px) {
+      .bonus-card { padding: 20px; border-radius: 18px; }
+      .bonus-card h2 { font-size: 28px; }
+      .bonus-rate { flex-direction: column; align-items: start; gap: 8px; }
+    }
+  </style>
   <style id="cookie-dialog-styles">
     html:has(#cookieBanner[open]), body:has(#cookieBanner[open]) { overflow: hidden; }
     #cookieBanner { inset: 0; margin: auto; width: min(480px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; padding: 24px; animation: none; }
@@ -1602,6 +1633,7 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
         <div class="hero-copy">
           <p class="hero-kicker">Leipzig-Lindenau · Vor Ort &amp; per Versand</p>
           <h1 id="hero-title">Handyreparatur<em>in Leipzig.</em></h1>
+          <a class="bonus-jump" href="#reparaturbonus">Neu bei uns · Reparaturbonus <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
           <p class="lead">Wir reparieren iPhones und Samsung Galaxy. Für weitere Smartphone-Marken kannst du uns direkt anfragen. <strong>Ohne klassisches Ladengeschäft</strong> halten wir die laufenden Kosten niedrig. Ersatzteile bestellen wir passend zu deinem Auftrag; diesen Preisvorteil geben wir an dich weiter.</p>
           <div class="hero-actions">
             <a href="#reparatur" class="btn btn-primary" data-track="hero_repair_click">Reparaturpreis berechnen <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
@@ -1618,6 +1650,29 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
           </div>
         </div>
 
+        <section class="bonus-card" id="reparaturbonus" aria-labelledby="bonus-title">
+          <p class="bonus-intro">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></svg>
+            PhoneLab Leipzig ist neu dabei
+          </p>
+          <h2 id="bonus-title">Sächsischer Reparaturbonus</h2>
+          <p class="bonus-rate">
+            <strong>50&nbsp;%</strong>
+            <span>der förderfähigen Kosten, <b>maximal 200&nbsp;€ pro Reparatur</b></span>
+          </p>
+          <p>Für Privatpersonen ab 18 mit Hauptwohnsitz in Sachsen kommt der Zuschuss ab <b>115&nbsp;€ Rechnungsbetrag</b> infrage.</p>
+          <p>Nach der Reparatur und Bezahlung stellst du den Antrag online bei der SAB. Wir beantworten deine Fragen und <a href="#kontakt">helfen dir gern persönlich beim Antrag</a>.</p>
+          <p class="bonus-pause" id="bonus-pause" hidden><b>Die Antragstellung pausiert.</b> Die SAB plant den Neustart ab 11.&nbsp;Januar 2027, sofern Fördermittel verfügbar sind.</p>
+          <script>
+            if (Date.now() < Date.parse('2027-01-11T00:00:00+01:00')) {
+              document.getElementById('bonus-pause').hidden = false;
+            }
+          </script>
+          <a class="bonus-link" href="https://sab.sachsen.de/reparaturbonus" target="_blank" rel="noopener">
+            Förderbedingungen &amp; Antragsstatus bei der SAB
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </section>
       </div>
     </section>
 
