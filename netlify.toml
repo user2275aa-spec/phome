@@ -12,3 +12,8 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
+[[redirects]]
+  from = "https://phonelableipzig.netlify.app/*"
+  to = "https://phonelab-leipzig.de/:splat"
+  status = 301
+  force = true
