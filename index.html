@@ -1646,6 +1646,32 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
     #cookiePrivacyContent { margin-top: 12px; }
     #cookiePrivacyContent > div { max-height: 30dvh !important; }
   </style>
+  <style id="site-footer-styles">
+    .site-end { background: #14382c; color: #d3e6dc; padding: 48px 0 30px; font-size: 15px; line-height: 1.55; }
+    .end-columns { display: grid; grid-template-columns: 1.45fr 1fr 1fr .8fr; gap: 30px; }
+    .site-end strong { display: block; color: white; font-size: 24px; letter-spacing: -.035em; margin-bottom: 8px; }
+    .site-end h2 { font-size: 16px; color: white; letter-spacing: -.01em; margin: 8px 0 12px; }
+    .site-end a { display: flex; align-items: center; width: fit-content; min-height: 34px; text-underline-offset: 4px; }
+    .site-end a:hover, .site-end a:focus-visible { color: white; text-decoration: underline; outline-color: #b7f2ce; }
+    .end-note { border-top: 1px solid #ffffff36; margin-top: 30px; padding: 22px 84px 0 0; display: flex; gap: 10px 24px; flex-wrap: wrap; justify-content: space-between; font-size: 14px; color: #bfd7cc; }
+    @media (max-width: 900px) {
+      .end-columns { grid-template-columns: 1fr 1fr; gap: 22px; }
+      .site-end a { min-height: 44px; }
+      .site-end h2 { margin: 0 0 6px; }
+    }
+    @media (max-width: 768px) {
+      .site-end { padding: 32px 0 18px; }
+      .end-note { margin-top: 20px; padding: 18px 0 0; }
+    }
+    @media (max-width: 540px) {
+      .end-columns { grid-template-columns: 1.15fr 1fr; gap: 20px 10px; }
+      .end-columns > div { grid-column: 1 / -1; }
+      .end-contact { display: flex; flex-wrap: wrap; gap: 0 18px; }
+      .end-contact h2 { width: 100%; margin: 0; }
+      .site-end a { max-width: 100%; overflow-wrap: anywhere; }
+      .end-note { flex-direction: column-reverse; gap: 8px; }
+    }
+  </style>
 </head>
 
 <body>
@@ -2458,14 +2484,36 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
     </div>
   </div>
 
-  <footer class="footer">
-    <div class="container footer-grid">
-      <div class="footer-brand"><strong>PhoneLab Leipzig</strong><p>Handyreparatur in Leipzig-Lindenau.</p><p>&copy; 2026 PhoneLab Leipzig. Alle Preise inkl. Reparatur &amp; Material (§ 19 UStG).</p></div>
-      <div class="footer-links">
-        <a href="#impressumModal" onclick="openModal('impressumModal')">Impressum</a>
-        <a href="#agbModal" onclick="openModal('agbModal')">AGB</a>
-        <a href="#widerrufModal" onclick="openModal('widerrufModal')">Widerruf</a>
-        <a href="#privacyModal" onclick="openModal('privacyModal')">Datenschutz</a>
+  <footer class="site-end">
+    <div class="container">
+      <div class="end-columns">
+        <div>
+          <strong>PhoneLab Leipzig</strong>
+          <p>Handyreparatur in Leipzig-Lindenau<br>Vor Ort nach Termin oder per Versand</p>
+        </div>
+        <div class="end-contact">
+          <h2>Kontakt</h2>
+          <a href="tel:+4915156022081">0151 560 220 81</a>
+          <a href="mailto:adrich@gmx.net">adrich@gmx.net</a>
+        </div>
+        <nav aria-label="Service">
+          <h2>Service</h2>
+          <a href="#reparatur">Preis berechnen</a>
+          <a href="#reparaturbonus">Reparaturbonus</a>
+          <a href="#faq">Häufige Fragen</a>
+          <a href="#kontakt">Adresse &amp; Kontakt</a>
+        </nav>
+        <nav aria-label="Rechtliches">
+          <h2>Rechtliches</h2>
+          <a href="#impressumModal" onclick="openModal('impressumModal')">Impressum</a>
+          <a href="#privacyModal" onclick="openModal('privacyModal')">Datenschutz</a>
+          <a href="#agbModal" onclick="openModal('agbModal')">AGB</a>
+          <a href="#widerrufModal" onclick="openModal('widerrufModal')">Widerruf</a>
+        </nav>
+      </div>
+      <div class="end-note">
+        <span>&copy; 2026 PhoneLab Leipzig</span>
+        <span>Alle Preise inkl. Reparatur &amp; Material (§ 19 UStG).</span>
       </div>
     </div>
   </footer>
