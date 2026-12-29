@@ -40,7 +40,7 @@
     "name": "PhoneLab Leipzig",
     "url": "https://phonelab-leipzig.de/",
     "telephone": "+49 151 56022081",
-    "email": "adrich@gmx.net",
+    "email": "info@phonelab-leipzig.de",
     "priceRange": "€€",
     "address": {
       "@type": "PostalAddress",
@@ -1564,6 +1564,7 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
     .contact-card div { display:grid; grid-template-columns:120px 1fr; gap:16px; padding-bottom:17px; border-bottom:1px solid var(--border); }
     .contact-card div:last-child { border:0; padding-bottom:0; }
     .contact-card dt { color:var(--muted); font-weight:700; }
+    .contact-card a[href^="mailto:"], .end-contact a[href^="mailto:"] { overflow-wrap: anywhere; max-width: 100%; }
     .contact-card dd { margin:0; font-weight:800; }
     .faq-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
     .faq-grid details { background:#fff; border:1px solid var(--border); border-radius:16px; padding:18px 20px; box-shadow:0 8px 24px rgba(15,23,42,.04); }
@@ -2102,7 +2103,7 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
             <div><dt>Vor Ort</dt><dd>Henricistraße 35<br>04177 Leipzig-Lindenau</dd></div>
             <div><dt>Besuch</dt><dd>Nach Terminvereinbarung</dd></div>
             <div><dt>Alternativ</dt><dd>Deutschlandweite Einsendung per DHL</dd></div>
-            <div><dt>Kontakt</dt><dd><a href="tel:+4915156022081" data-track="contact_detail_phone_click">0151 560 220 81</a><br><a href="mailto:adrich@gmx.net" data-track="contact_email_click">adrich@gmx.net</a></dd></div>
+            <div><dt>Kontakt</dt><dd><a href="tel:+4915156022081" data-track="contact_detail_phone_click">0151 560 220 81</a><br><a href="mailto:info@phonelab-leipzig.de" data-track="contact_email_click">info@phonelab-leipzig.de</a></dd></div>
           </dl>
         </div>
       </div>
@@ -2419,7 +2420,7 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
       <div style="font-size: 14px; line-height: 1.6; color: var(--muted);">
         <p><strong>PhoneLab Leipzig</strong></p>
         <p>Richard Ander-Donath<br>Henricistraße 35<br>04177 Leipzig</p><br>
-        <p><strong>Kontakt:</strong><br>Telefon: 015156022081<br>E-Mail: adrich@gmx.net</p><br>
+        <p><strong>Kontakt:</strong><br>Telefon: 015156022081<br>E-Mail: info@phonelab-leipzig.de</p><br>
         <p>Kleinunternehmerregelung nach § 19 UStG.</p>
       </div>
     </div>
@@ -2494,7 +2495,7 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
         <div class="end-contact">
           <h2>Kontakt</h2>
           <a href="tel:+4915156022081">0151 560 220 81</a>
-          <a href="mailto:adrich@gmx.net">adrich@gmx.net</a>
+          <a href="mailto:info@phonelab-leipzig.de">info@phonelab-leipzig.de</a>
         </div>
         <nav aria-label="Service">
           <h2>Service</h2>
@@ -2598,7 +2599,7 @@ body:has(#cookieBanner:not(.hidden)) #waBtn { bottom: 28px; }
         // 1) E-Mail an den Shop-Inhaber
         await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_OWNER, {
           ...commonParams,
-          to_email: 'adrich@gmx.net'
+          to_email: 'info@phonelab-leipzig.de'
         });
 
         // Kurze Pause damit Gmail nicht drosselt
